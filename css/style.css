@@ -6,7 +6,7 @@ main{position:relative;height:100%;min-height:420px;overflow:hidden}
 /* ZDJĘCIE: podmień na background: url(data:...) center/cover */
 .photo{position:absolute;inset:0;background:var(--bg) url(../intro_bg.jpg) center/cover}
 main nav,h1,main p,footer{position:absolute;left:0;right:0;text-align:center}
-nav{display:flex;justify-content:center;gap:clamp(32px,5.15vw,120px);font-size:clamp(11px,.9375vw,24px)}
+nav{display:flex;justify-content:center;gap:clamp(24px,3vw,72px);font-size:clamp(11px,.9375vw,24px)}
 main nav{top:calc(max(6.6%,34px) + env(safe-area-inset-top,0px));transform:translateY(-50%)}
 #work{display:none;position:relative;min-height:100%;background:#141414;padding:0 3vw 64px}
 #work nav{position:absolute;left:0;right:0;top:calc(max(6.6vh,34px) + env(safe-area-inset-top,0px));transform:translateY(-50%)}
@@ -85,11 +85,11 @@ footer a{vertical-align:top}
 body,.meta span,.receipt b{font-weight:300}
 @media (min-width:901px){
   h1 .wide{width:95%}
-  nav,main p{font-size:clamp(11px,.703vw,18px)}
+  nav,main p{font-size:clamp(11px,.782vw,20px)}
   footer{font-size:clamp(9px,.469vw,12px)}
   .meta h2{font-size:clamp(14px,.9375vw,24px)}
   .meta span,.client{font-size:clamp(9px,.469vw,12px)}
-  .copy,.wrap p{font-size:clamp(11px,.703vw,18px)}
+  .copy,.wrap p{font-size:clamp(11px,.782vw,20px)}
   .copy{max-width:clamp(520px,42vw,1080px)}
 }
 h1 svg>g>path{transform-box:fill-box;animation:rise .75s cubic-bezier(.19,1,.22,1) backwards}
@@ -114,6 +114,19 @@ html:has(#about:target),html:has(#about:target) body,html:has(#work:target),html
 footer .f{display:inline-block;white-space:nowrap}
 .social{display:flex;justify-content:center;gap:4ch;margin-bottom:8px}
 .receipt::after{display:none}
+h1 svg>path{transform-box:fill-box;animation:rise .75s cubic-bezier(.19,1,.22,1) backwards}
+h1 svg>path:nth-child(2){animation-delay:.05s}h1 svg>path:nth-child(3){animation-delay:.1s}h1 svg>path:nth-child(4){animation-delay:.15s}h1 svg>path:nth-child(5){animation-delay:.2s}h1 svg>path:nth-child(6){animation-delay:.25s}h1 svg>path:nth-child(7){animation-delay:.3s}h1 svg>path:nth-child(8){animation-delay:.35s}h1 svg>path:nth-child(9){animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){h1 svg>path{animation:none}}
+html.seen main nav,html.seen main footer{animation:none}
+/* WARIANT: napis w dwóch liniach na desktopie. Usuń ten blok, żeby wrócić do jednej. */
+/*@media (min-width:821px) and (min-aspect-ratio:1/1){
+  h1 svg.wide{display:none}
+  h1 svg.stacked{display:inline;width:min(90%,150vh)}
+  main p{top:calc(50% + min(11.3vw,18.8vh) + 16px)}
+}*/
+.tip{position:fixed;z-index:9;left:0;top:0;translate:-50% -100%;pointer-events:none;background:var(--y);color:#141414;padding:5px;line-height:1;font-size:clamp(9px,.55vw,13px)}
+nav span[aria-disabled]{cursor:default;display:block;height:1.5em;line-height:1.5}
+.tip[hidden]{display:none}
 .page #project,.page #work{display:block}
 .page #about{display:flex;flex-direction:column;justify-content:center}
 body.page{background:#141414}
