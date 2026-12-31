@@ -1,6 +1,9 @@
 :root{--y:#ffc600;--bg:#3b5262;color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
+p, h1, h2, h3 {
+  text-wrap: pretty;
+}
 body{background:var(--bg);color:var(--y);font-family:"Martian Mono",monospace;font-weight:400;text-transform:uppercase}
 main{position:relative;height:100%;min-height:420px;overflow:hidden}
 /* ZDJĘCIE: podmień na background: url(data:...) center/cover */
