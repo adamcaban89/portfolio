@@ -52,9 +52,44 @@ a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')a.class
 a.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')shut()});
 document.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;if(a.contains(e.target)&&!a.classList.contains('open'))a.classList.add('open');else shut()});
 })();
-document.querySelectorAll("p").forEach((p) => {
-  p.innerHTML = p.innerHTML.replace(
-    /(\S+)\s+(\S+)\s*$/,
-    "$1&nbsp;$2"
+
+function fixEnglishOrphans(root = document.body) {
+  const walker = document.createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT,
+    {
+      acceptNode(node) {
+        const parent = node.parentElement;
+
+        if (
+          !parent ||
+          parent.closest(
+            "script, style, textarea, input, select, code, pre, [contenteditable]"
+          )
+        ) {
+          return NodeFilter.FILTER_REJECT;
+        }
+
+        return node.nodeValue.trim()
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_REJECT;
+      }
+    }
   );
-});
+
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  for (const node of textNodes) {
+    node.nodeValue = node.nodeValue.replace(
+      /(^|\s)(a|I|am|an|as|at|be|by|do|go|he|if|in|is|it|me|my|no|of|on|or|so|to|up|us|we)\s+(?=\S)/g,
+      "$1$2\u00A0"
+    );
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => fixEnglishOrphans());
+} else {
+  fixEnglishOrphans();
+}
