@@ -10,6 +10,7 @@ document.querySelectorAll('h1 svg').forEach(function(svg,n){
   [['x',-60],['y',-60],['width',box.width+120],['height',box.height+120],['preserveAspectRatio','xMidYMid slice'],['href',shots[0]]].forEach(function(a){img.setAttribute(a[0],a[1])});
   g.appendChild(img);svg.appendChild(clip);svg.appendChild(g);
 });
+var test=new Image();test.onerror=function(){document.querySelectorAll('.frames').forEach(function(g){g.remove()})};test.src=shots[0];
 var h=document.querySelector('h1');if(!h)return;var imgs=h.querySelectorAll('.frames image'),i=0,t;
 function next(){if(!shots.length)return;if(shots.length<2)return;i=(i+1)%shots.length;imgs.forEach(function(m){m.setAttribute('href',shots[i])})}
 h.addEventListener('pointerenter',function(){clearInterval(t);next();t=setInterval(next,matchMedia('(prefers-reduced-motion: reduce)').matches?1500:400)});
@@ -23,6 +24,19 @@ document.querySelectorAll('nav a,footer a:not(.ic),.links a,.copy>div:not(.links
 var pt=null;
 addEventListener('click',function(e){if(e.target.closest('a'))pt=[e.clientX,e.clientY]});
 addEventListener('hashchange',function(){if(!pt)return;var el=document.elementFromPoint(pt[0],pt[1]),a=el&&el.closest('a');pt=null;if(!a)return;a.classList.add('noroll');a.addEventListener('pointerleave',function(){a.classList.remove('noroll')},{once:true})});
+addEventListener('hashchange',function(){document.documentElement.classList.add('seen')});
+if(document.body.classList.contains('page'))try{sessionStorage.seen=1}catch(e){}
+/* (soon) nad kursorem przy Work */
+(function(){
+var tip=document.createElement('div'),t;tip.className='tip';tip.textContent='(soon)';tip.hidden=true;document.body.appendChild(tip);
+function at(e){tip.style.left=e.clientX+'px';tip.style.top=(e.clientY-12)+'px';tip.hidden=false;clearTimeout(t)}
+function off(){tip.hidden=true}
+document.querySelectorAll('nav span[aria-disabled]').forEach(function(s){
+  s.addEventListener('pointerenter',at);s.addEventListener('pointermove',at);
+  s.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')off();else t=setTimeout(off,1200)});
+});
+addEventListener('hashchange',off);
+})();
 document.querySelectorAll('[data-base]').forEach(function(el){
   var v=el.tagName==='VIDEO',ex=v?['.mp4']:['.gif','.jpg'],b=el.dataset.base;el.hidden=true;
   el[v?'onloadeddata':'onload']=function(){el.hidden=false};
