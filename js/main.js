@@ -52,3 +52,9 @@ a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')a.class
 a.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')shut()});
 document.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;if(a.contains(e.target)&&!a.classList.contains('open'))a.classList.add('open');else shut()});
 })();
+document.querySelectorAll("p").forEach((p) => {
+  p.innerHTML = p.innerHTML.replace(
+    /(\S+)\s+(\S+)\s*$/,
+    "$1&nbsp;$2"
+  );
+});
