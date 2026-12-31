@@ -148,3 +148,6 @@ body.page{background:#141414}
 @media (max-width:900px){
   .photo{background:url(../intro_bg.jpg) center/cover no-repeat,linear-gradient(#3b5262 50%,#0f0f11 50%)}
 }
+@media (max-width:900px) and (orientation:portrait){
+  .photo{background:url(../intro_bg_mobile.jpg) center/cover no-repeat,linear-gradient(#3b5262 50%,#0f0f11 50%)}
+}
