@@ -145,3 +145,6 @@ body.page{background:#141414}
 @media (min-width:901px){
   nav,main p,.copy,.wrap p{font-size:13px}
 }
+@media (max-width:900px){
+  .photo{background:url(../intro_bg.jpg) center/cover no-repeat,linear-gradient(#3b5262 50%,#0f0f11 50%)}
+}
