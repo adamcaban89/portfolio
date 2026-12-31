@@ -45,3 +45,10 @@ document.querySelectorAll('[data-base]').forEach(function(el){
 /* link pod kursorem nie roluje się drugi raz po przejściu */
 addEventListener('click',function(e){if(e.target.closest('a'))try{sessionStorage.pt=e.clientX+','+e.clientY}catch(x){}});
 try{var q=sessionStorage.pt;delete sessionStorage.pt;if(q){q=q.split(',');var el=document.elementFromPoint(+q[0],+q[1]),l=el&&el.closest('a');if(l){l.classList.add('noroll');l.addEventListener('pointerleave',function(){l.classList.remove('noroll')},{once:true})}}}catch(x){}
+(function(){
+var a=document.querySelector('.award');if(!a)return;
+function shut(){a.classList.remove('open');a.blur()}
+a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')a.classList.add('open')});
+a.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')shut()});
+document.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;if(a.contains(e.target)&&!a.classList.contains('open'))a.classList.add('open');else shut()});
+})();
