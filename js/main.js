@@ -82,7 +82,7 @@ function fixEnglishOrphans(root = document.body) {
 
   for (const node of textNodes) {
     node.nodeValue = node.nodeValue.replace(
-      /(^|\s)(a|I|am|an|as|at|be|by|do|go|he|if|in|is|it|me|my|no|of|on|or|so|to|up|us|we)\s+(?=\S)/g,
+      /(^|\s)(a|I|am|an|as|at|for|be|by|do|go|he|if|in|is|it|me|my|no|of|on|or|so|to|up|us|we)\s+(?=\S)/g,
       "$1$2\u00A0"
     );
   }
