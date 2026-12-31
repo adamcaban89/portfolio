@@ -20,7 +20,7 @@ main nav{top:calc(max(6.6%,34px) + env(safe-area-inset-top,0px));transform:trans
 .copy>div{margin-bottom:1.6em}
 .award{position:relative;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E") 16 16,help}
 .receipt{position:absolute;z-index:2;top:100%;left:50%;width:270px;margin-left:-135px;background:#f4f4ef;color:#111;padding:10px;font-size:8px;line-height:1.7;cursor:default;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .25s,visibility 0s .25s}
-.award:hover .receipt,.award:focus .receipt{visibility:visible;clip-path:inset(0 0 -10px 0);transition:clip-path .65s cubic-bezier(.3,.6,.3,1)}
+.award.open .receipt,.award:focus-visible .receipt{visibility:visible;clip-path:inset(0 0 -10px 0);transition:clip-path .65s cubic-bezier(.3,.6,.3,1)}
 .receipt span{display:flex;justify-content:space-between;gap:12px}
 .receipt .c{justify-content:center;text-align:center}
 .receipt hr{border:0;border-top:1px dashed #111;margin:10px 0}
