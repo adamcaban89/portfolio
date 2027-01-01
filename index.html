@@ -12,7 +12,10 @@
 <body>
 
 <main id="home">
-  <div class="photo"></div>
+  <div class="photo"><picture>
+  <source media="(max-width:900px) and (orientation:portrait)" srcset="intro_bg_mobile.jpg">
+  <img src="intro_bg.jpg" alt="" fetchpriority="high" onload="this.classList.add('in')">
+</picture></div>
   <nav><a href="index.html">Home</a><span aria-disabled="true">Work</span><a href="about.html">About me</a></nav>
   <h1>
 <svg class="wide" viewBox="0 0 1920 200" role="img" aria-label="Adam Caban"><path d="M158.7,41.2h38.8l51.1,117.6h-52.4l-10.8-28.3h-72.3l-23.8,28.3h-31.9L158.7,41.2ZM177.4,109.3l-14.3-37.3h-.5l-31.6,37.3H177.4Z"/>
